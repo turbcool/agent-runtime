@@ -75,6 +75,16 @@
       '';
     };
 
+    # opencode, installed from the runtime's own llm-agents pin. Set this false
+    # when the host's package manager already provides opencode (e.g. a
+    # nixarchy `apps.opencode` selection); the runtime's opencode.json config
+    # is still written either way.
+    opencode = {
+      enable = lib.mkEnableOption "installing opencode from the runtime bundle" // {
+        default = true;
+      };
+    };
+
     plugins = lib.mkOption {
       type = lib.types.attrs;
       default = import ../data/plugins.nix;

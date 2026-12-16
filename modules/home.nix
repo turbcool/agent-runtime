@@ -216,9 +216,9 @@ let
   runtimePackages =
     commands
     ++ [
-      llmAgents.opencode
       mcpCommand
     ]
+    ++ lib.optional cfg.opencode.enable llmAgents.opencode
     # pi comes from the bundle unless the consumer takes it from npm — the
     # wrapper is what drops `--exclude-tools web_crawl`, so an npm pi is a
     # different tool surface and the flag does not exist there.
