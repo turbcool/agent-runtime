@@ -166,6 +166,7 @@ in
           agent.providers = resolvedProviders;
           agent.mcp = cfg.mcp;
           agent.skills.sources = cfg.skills.sources;
+          agent.opencode.enable = cfg.opencode.enable;
         }
       ];
     };
